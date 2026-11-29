@@ -3,18 +3,65 @@ matcher.py
 Smart Peer Matching Engine for LearnLink.
 Computes multi-criteria compatibility scores between learners using TF-IDF,
 cosine similarity, campus proximity, and Christite Karma metrics.
+Optimized with pure Python vector space calculations (zero heavy dependencies).
 """
 
+import math
+from collections import Counter
 import pandas as pd
 import numpy as np
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.metrics.pairwise import cosine_similarity
+
+
+def _tokenize(text: str):
+    """Tokenizes text into cleaned lowercase skill tokens."""
+    if not text:
+        return []
+    # Split by comma or whitespace, strip punctuation
+    raw = text.replace(",", " ").replace("&", " ").replace("/", " ")
+    return [w.strip().lower() for w in raw.split() if len(w.strip()) > 1]
+
+
+def compute_tfidf_cossim(query_str: str, doc_strings: list):
+    """
+    Computes TF-IDF vector cosine similarity between query and candidate documents.
+    Pure Python implementation: zero external C-dependencies, highly optimized.
+    """
+    all_docs = [query_str] + list(doc_strings)
+    tokenized = [_tokenize(d) for d in all_docs]
+    n_docs = len(tokenized)
+
+    # Calculate document frequencies
+    dfs = Counter()
+    for tokens in tokenized:
+        for term in set(tokens):
+            dfs[term] += 1
+
+    # Smooth IDF calculation
+    idfs = {term: math.log((1 + n_docs) / (1 + df)) + 1.0 for term, df in dfs.items()}
+
+    # Compute normalized TF-IDF vectors
+    vectors = []
+    for tokens in tokenized:
+        if not tokens:
+            vectors.append({})
+            continue
+        tfs = Counter(tokens)
+        vec = {term: (tfs[term] / len(tokens)) * idfs[term] for term in tfs}
+        norm = math.sqrt(sum(v * v for v in vec.values())) or 1e-9
+        vectors.append({t: v / norm for t, v in vec.items()})
+
+    q_vec = vectors[0]
+    sims = []
+    for d_vec in vectors[1:]:
+        dot = sum(q_vec[t] * d_vec.get(t, 0.0) for t in q_vec)
+        sims.append(max(0.0, min(1.0, dot)))
+
+    return sims
 
 
 class LearnLinkMatcher:
     def __init__(self, students_df: pd.DataFrame):
         self.df = students_df.copy()
-        self.vectorizer = TfidfVectorizer(token_pattern=r"(?u)\b[\w\s-]+\b")
 
     def find_matches(self, target_reg_no=None, target_needs=None, target_offers=None, 
                      target_campus=None, top_k=5, campus_filter=None):
@@ -47,36 +94,33 @@ class LearnLinkMatcher:
             return []
 
         # 1. Skill Complementarity Score (What I need vs What Candidate offers)
-        # We compute TF-IDF cosine similarity between target_needs and candidates' skills_offered
-        corpus = [target_needs] + candidates["skills_offered"].tolist()
+        doc_offers = candidates["skills_offered"].tolist()
         try:
-            tfidf_matrix = self.vectorizer.fit_transform(corpus)
-            need_sims = cosine_similarity(tfidf_matrix[0:1], tfidf_matrix[1:]).flatten()
+            need_sims = compute_tfidf_cossim(target_needs or "", doc_offers)
         except Exception:
-            need_sims = np.zeros(len(candidates))
+            need_sims = [0.0] * len(candidates)
 
         # 2. Mutual Exchange Bonus (What I offer vs What Candidate needs)
         if target_offers:
-            corpus_mutual = [target_offers] + candidates["skills_needed"].tolist()
+            doc_needs = candidates["skills_needed"].tolist()
             try:
-                tfidf_mutual = self.vectorizer.fit_transform(corpus_mutual)
-                mutual_sims = cosine_similarity(tfidf_mutual[0:1], tfidf_mutual[1:]).flatten()
+                mutual_sims = compute_tfidf_cossim(target_offers, doc_needs)
             except Exception:
-                mutual_sims = np.zeros(len(candidates))
+                mutual_sims = [0.0] * len(candidates)
         else:
-            mutual_sims = np.zeros(len(candidates))
+            mutual_sims = [0.0] * len(candidates)
 
         results = []
         for idx, (_, row) in enumerate(candidates.iterrows()):
             skill_score = (need_sims[idx] * 0.70) + (mutual_sims[idx] * 0.30)
             
-            # Campus proximity bonus (same campus gets 1.0, otherwise 0.4 for virtual/cross-campus)
+            # Campus proximity bonus (same campus gets 1.0, otherwise 0.45)
             campus_score = 1.0 if row["campus"] == target_campus else 0.45
             
-            # Department synergy (same department gets 1.0, otherwise 0.7)
+            # Department synergy (same department gets 1.0, otherwise 0.75)
             dept_score = 1.0 if target_dept and row["department"] == target_dept else 0.75
             
-            # Karma / Credibility normalization (score out of 1.0 based on rating)
+            # Karma / Credibility normalization
             karma_score = min(1.0, (row["peer_rating"] - 3.0) / 2.0)
             
             # Weighted Overall Compatibility Score (0 - 100%)
