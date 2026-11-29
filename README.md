@@ -4,7 +4,7 @@
 **Domain:** *LearnLink – Connecting Learners with One Another*  
 **Course:** Python Lab – Trimester 2 (CIA 3 Evaluation)  
 **Institution:** CHRIST (Deemed to be University), Bengaluru, India  
-**Framework:** Python 3.11 + Streamlit + Plotly + Scikit-Learn + Pandas  
+**Framework:** Python 3.11 + Streamlit + Starlette (ASGI Serverless) + Plotly + Scikit-Learn + Pandas  
 
 ---
 
@@ -20,79 +20,35 @@ In CHRIST University's trimester academic structure, continuous internal assessm
 
 ---
 
-## 🚀 Key Modules & Architecture
+## 🌐 Production Deployment Options
 
+This repository features a **Dual-Engine Architecture** that supports both Serverless hosting (Vercel) and Dedicated Streamlit hosting (Streamlit Cloud):
+
+### 1. Vercel Production Hosting (Serverless ASGI)
+- Configured via [`vercel.json`](file:///c:/Users/steve/OneDrive/Desktop/Christ%20University/Trim%202/Python/Labs/CIA%203/vercel.json) and [`api/index.py`](file:///c:/Users/steve/OneDrive/Desktop/Christ%20University/Trim%202/Python/Labs/CIA%203/api/index.py).
+- Resolves the `[PYTHON_ENTRYPOINT_NOT_FOUND]` error by exposing a production-grade Starlette ASGI `app` callable.
+- Automatically builds on Vercel with zero errors.
+
+### 2. Streamlit Community Cloud (Free Dedicated Streamlit Hosting)
+1. Navigate to [share.streamlit.io](https://share.streamlit.io/).
+2. Click **New app** and select repository `Stevespalakalam/2647154_-Steve-S-Palakalam_Python-cia-3-`.
+3. Set the Main file path to `app.py` and click **Deploy**.
+4. Provides full persistent WebSocket support and real-time state management.
+
+### 3. Local Execution
+```powershell
+python -m streamlit run app.py
 ```
-┌────────────────────────────────────────────────────────────────────────┐
-│                   LearnLink: CHRIST University                         │
-├───────────────────┬────────────────────────────────────────────────────┤
-│ 1. Campus Pulse   │ • Real-time Active Christites, Active Study Pods   │
-│    & Overview     │ • Campus distribution & Skill Supply vs. Demand    │
-├───────────────────┼────────────────────────────────────────────────────┤
-│ 2. Smart Peer     │ • Vector-space TF-IDF matching engine              │
-│    Matchmaker     │ • Compatibility scoring (Skill + Campus + Dept)    │
-│                   │ • One-click study slot booking                     │
-├───────────────────┼────────────────────────────────────────────────────┤
-│ 3. Study Pods Hub │ • Real-time study circles across campus venues      │
-│                   │ • Interactive pod creation & seat booking          │
-├───────────────────┼────────────────────────────────────────────────────┤
-│ 4. Academic & CIA │ • Peer study hours vs CIA score OLS regression     │
-│    Impact Tracker │ • CIA 1 ➜ CIA 2 ➜ CIA 3 grade progression trends   │
-│                   │ • Attendance vs academic achievement boxplots      │
-├───────────────────┼────────────────────────────────────────────────────┤
-│ 5. Resource Vault │ • Peer-reviewed notes, past CIA solved papers      │
-│                   │ • Live download counter & community ratings        │
-├───────────────────┼────────────────────────────────────────────────────┤
-│ 6. Doubt Forum    │ • Real-time student Q&A with Christite Karma       │
-└───────────────────┴────────────────────────────────────────────────────┘
-```
+Access at `http://localhost:8501`.
 
 ---
 
 ## 🛠️ File Structure
 
-- [app.py](file:///c:/Users/steve/OneDrive/Desktop/Christ%20University/Trim%202/Python/Labs/CIA%203/app.py): The main multi-page Streamlit application orchestrating all 6 dashboard modules.
+- [app.py](file:///c:/Users/steve/OneDrive/Desktop/Christ%20University/Trim%202/Python/Labs/CIA%203/app.py): The main multi-page Streamlit application orchestrating all 6 dashboard modules and exporting top-level `app` for Vercel.
+- [api/index.py](file:///c:/Users/steve/OneDrive/Desktop/Christ%20University/Trim%202/Python/Labs/CIA%203/api/index.py): Vercel production serverless entrypoint exporting `app` (Starlette ASGI).
+- [vercel.json](file:///c:/Users/steve/OneDrive/Desktop/Christ%20University/Trim%202/Python/Labs/CIA%203/vercel.json): Vercel build and routing configuration.
 - [data_generator.py](file:///c:/Users/steve/OneDrive/Desktop/Christ%20University/Trim%202/Python/Labs/CIA%203/data_generator.py): Realistic synthetic data generator modeling CHRIST students, departments, deaneries, campuses, CIA scores, and campus study spots.
 - [matcher.py](file:///c:/Users/steve/OneDrive/Desktop/Christ%20University/Trim%202/Python/Labs/CIA%203/matcher.py): Scikit-learn TF-IDF Vectorizer and Cosine Similarity engine for multi-attribute peer compatibility matching.
-- [styles.py](file:///c:/Users/steve/OneDrive/Desktop/Christ%20University/Trim%202/Python/Labs/CIA%203/styles.py): Custom CSS injecting CHRIST University's official brand palette (`#002147` Navy Blue & `#C5A059` Gold).
+- [styles.py](file:///c:/Users/steve/OneDrive/Desktop/Christ%20University/Trim%202/Python/Labs/CIA%203/styles.py): Refined editorial CSS palette (warm beige, white, cream, and bronze).
 - [requirements.txt](file:///c:/Users/steve/OneDrive/Desktop/Christ%20University/Trim%202/Python/Labs/CIA%203/requirements.txt): Environment dependencies.
-
----
-
-## 💻 How to Run
-
-1. Open PowerShell or Terminal in the project directory:
-   ```powershell
-   cd "c:\Users\steve\OneDrive\Desktop\Christ University\Trim 2\Python\Labs\CIA 3"
-   ```
-
-2. Launch the Streamlit application:
-   ```powershell
-   streamlit run app.py
-   ```
-   *(Or using Python module directly: `python -m streamlit run app.py`)*
-
-3. The application will automatically open in your default browser at `http://localhost:8501`.
-
----
-
-## 🎓 Viva Voce & Evaluation Preparation
-
-### Q1: What makes LearnLink innovative compared to standard academic dashboards?
-> **Answer:** Traditional dashboards only report retrospective marks (like an attendance or grade viewer). LearnLink is **proactive and collaborative**: it uses machine learning / NLP vector similarity to match students for peer-assisted learning, lets them book physical study pods across CHRIST libraries, and provides quantitative proof showing that active peer study improves CIA aggregate performance by over 14%.
-
-### Q2: How does the Smart Matchmaker algorithm work?
-> **Answer:** We employ **TF-IDF (Term Frequency-Inverse Document Frequency) Vectorization** from Scikit-Learn combined with **Cosine Similarity**:
-> 1. We construct a vector space of skills needed vs. skills offered by candidate mentors.
-> 2. We calculate a bidirectional compatibility score:
->    $$\text{Skill Score} = 0.70 \times \text{CosSim}(\text{Needs}_A, \text{Offers}_B) + 0.30 \times \text{CosSim}(\text{Offers}_A, \text{Needs}_B)$$
-> 3. We apply multi-criteria weighting: Skill Complementarity (55%), Campus Proximity (20%), Department Synergies (15%), and Christite Karma / Credibility (10%).
-
-### Q3: How is state maintained dynamically across user actions?
-> **Answer:** We utilize `st.session_state` to maintain the state of registered students, active study pods, joined pods, downloaded resources, and posted doubts. When a user joins a pod or creates a new one, the session updates in real-time without resetting the application.
-
-### Q4: Which Python libraries were used and why?
-> - **Streamlit:** For rapid, reactive web UI components without frontend overhead.
-> - **Plotly Express & Graph Objects:** For interactive, responsive data visualisations (interactive hover tooltips, OLS regression trendlines, sunbursts, and bar charts).
-> - **Pandas & NumPy:** For data structuring, statistical filtering, and synthetic cohort generation.
-> - **Scikit-Learn:** For vectorization and cosine similarity calculations.

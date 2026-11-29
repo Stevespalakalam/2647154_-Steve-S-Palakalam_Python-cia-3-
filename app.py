@@ -12,6 +12,12 @@ import numpy as np
 import plotly.express as px
 import plotly.graph_objects as go
 
+# Vercel entrypoint export: exports 'app' when Vercel analyzes app.py
+try:
+    from api.index import app
+except Exception:
+    app = None
+
 # Local imports
 from data_generator import (
     generate_christ_students,
