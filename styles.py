@@ -1,99 +1,162 @@
 """
 styles.py
-Professional, elegant, editorial styling for LearnLink (CHRIST University).
-Palette: Warm beige, soft cream, crisp white, deep slate charcoal, and subtle bronze accents.
-Zero emojis, clean typography, minimalist cards and borders.
+Editorial UI/UX Design System for LearnLink (CHRIST University).
+Palette: Warm Alabaster (#FBF9F5), Stone Beige (#F4F0E8), Crisp White (#FFFFFF),
+Deep Espresso Charcoal (#1C1917), and Heritage Bronze (#8B6F47).
+Zero emojis. High-contrast accessible typography and unified card components.
 """
 
 CHRIST_CSS = """
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Cinzel:wght@600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Cinzel:wght@600;700&display=swap');
 
     :root {
         --bg-page: #FBF9F5;
         --bg-card: #FFFFFF;
-        --bg-surface: #F5F2EB;
-        --bg-subtle: #EFECE6;
-        --border-subtle: #E7E2DA;
-        --border-focus: #C4BAAA;
+        --bg-surface: #F4F0E8;
+        --bg-subtle: #EAE4D9;
+        --border-subtle: #E5DFD5;
+        --border-focus: #B8AA96;
         --text-primary: #1C1917;
         --text-secondary: #57534E;
-        --text-muted: #8C827A;
+        --text-muted: #78716C;
         --accent-bronze: #8B6F47;
-        --accent-navy: #1E293B;
-        --accent-sage: #4D6B53;
-        --accent-terracotta: #A0522D;
+        --accent-bronze-dark: #725937;
+        --accent-navy: #2B3A4A;
+        --accent-sage: #3D5A45;
     }
 
-    /* Overall App Background */
+    /* Base App & Top Bar */
     .stApp {
         background-color: var(--bg-page);
         color: var(--text-primary);
-        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     }
 
-    /* Block Container */
+    header[data-testid="stHeader"] {
+        background-color: rgba(251, 249, 245, 0.92);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--border-subtle);
+    }
+
     .block-container {
-        padding-top: 2rem;
+        padding-top: 3.8rem;
         padding-bottom: 3.5rem;
-        max-width: 1200px;
+        max-width: 1240px;
     }
 
-    /* Sidebar Clean Styling */
+    /* Force High-Contrast Readable Text Across Native Widgets */
+    .stMarkdown, .stText, p, label, span, div[data-testid="stCaptionContainer"] {
+        color: var(--text-primary);
+    }
+
+    div[data-testid="stCaptionContainer"] p {
+        color: var(--text-secondary) !important;
+        font-size: 0.88rem !important;
+    }
+
+    /* Sidebar Refinement */
     section[data-testid="stSidebar"] {
-        background-color: #F7F4EE;
+        background-color: #F4F0E8;
         border-right: 1px solid var(--border-subtle);
     }
 
-    /* Elegant Editorial Header Banner */
+    section[data-testid="stSidebar"] .block-container {
+        padding-top: 1.5rem;
+    }
+
+    /* Sidebar Radio Navigation as Clean Pill List */
+    section[data-testid="stSidebar"] div[role="radiogroup"] {
+        gap: 0.25rem;
+    }
+
+    section[data-testid="stSidebar"] div[role="radiogroup"] label {
+        background-color: transparent;
+        border: 1px solid transparent;
+        border-radius: 6px;
+        padding: 0.5rem 0.75rem;
+        margin: 0;
+        transition: all 0.15s ease;
+        cursor: pointer;
+    }
+
+    section[data-testid="stSidebar"] div[role="radiogroup"] label:hover {
+        background-color: rgba(255, 255, 255, 0.65);
+        border-color: var(--border-subtle);
+    }
+
+    section[data-testid="stSidebar"] div[role="radiogroup"] label[data-checked="true"],
+    section[data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked) {
+        background-color: #FFFFFF;
+        border-color: var(--border-subtle);
+        box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04);
+        font-weight: 600;
+    }
+
+    /* Native Bordered Containers Styled as Crisp White Cards */
+    div[data-testid="stVerticalBlockBorderWrapper"] {
+        background-color: #FFFFFF;
+        border: 1px solid var(--border-subtle) !important;
+        border-radius: 6px !important;
+        padding: 0.25rem;
+        box-shadow: 0 1px 3px rgba(28, 25, 23, 0.03);
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    div[data-testid="stVerticalBlockBorderWrapper"]:hover {
+        border-color: var(--border-focus) !important;
+        box-shadow: 0 3px 10px rgba(28, 25, 23, 0.04);
+    }
+
+    /* Editorial Header Banner */
     .portal-header {
         background-color: #FFFFFF;
-        padding: 2.2rem 2.4rem;
-        border-radius: 4px;
+        padding: 1.85rem 2.2rem;
+        border-radius: 6px;
         border: 1px solid var(--border-subtle);
         border-top: 3px solid var(--accent-bronze);
-        margin-bottom: 2rem;
-        box-shadow: 0 1px 3px rgba(28, 25, 23, 0.03);
+        margin-bottom: 1.75rem;
+        box-shadow: 0 1px 4px rgba(28, 25, 23, 0.03);
     }
-    
+
     .portal-header .institution-tag {
-        font-size: 0.75rem;
-        font-weight: 600;
+        font-size: 0.72rem;
+        font-weight: 700;
         letter-spacing: 2px;
         text-transform: uppercase;
         color: var(--accent-bronze);
-        margin-bottom: 0.5rem;
+        margin-bottom: 0.4rem;
     }
 
     .portal-header h1 {
         font-family: 'Cinzel', Georgia, 'Times New Roman', serif;
-        font-size: 2.1rem;
+        font-size: 2rem;
         font-weight: 700;
-        letter-spacing: 0.5px;
+        letter-spacing: 0.4px;
         color: var(--text-primary);
         margin: 0;
         line-height: 1.2;
     }
 
     .portal-header .tagline {
-        font-size: 0.95rem;
+        font-size: 0.94rem;
         color: var(--text-secondary);
-        margin-top: 0.4rem;
+        margin-top: 0.35rem;
         font-weight: 400;
     }
 
     .portal-header .meta-box {
         background-color: var(--bg-surface);
-        padding: 0.75rem 1.2rem;
+        padding: 0.75rem 1.15rem;
         border-radius: 4px;
         border: 1px solid var(--border-subtle);
         text-align: right;
     }
 
     .portal-header .meta-title {
-        font-size: 0.72rem;
+        font-size: 0.7rem;
         font-weight: 700;
-        letter-spacing: 1.5px;
+        letter-spacing: 1.4px;
         text-transform: uppercase;
         color: var(--text-secondary);
     }
@@ -104,31 +167,32 @@ CHRIST_CSS = """
         margin-top: 0.15rem;
     }
 
-    /* Minimal Metric Card */
+    /* Metric Cards */
     .metric-card {
         background-color: var(--bg-card);
-        padding: 1.4rem;
-        border-radius: 4px;
+        padding: 1.35rem 1.4rem;
+        border-radius: 6px;
         border: 1px solid var(--border-subtle);
-        box-shadow: 0 1px 2px rgba(28, 25, 23, 0.02);
+        box-shadow: 0 1px 3px rgba(28, 25, 23, 0.02);
+        height: 100%;
     }
 
     .metric-title {
         font-size: 0.72rem;
         font-weight: 600;
-        letter-spacing: 1.2px;
+        letter-spacing: 1.1px;
         text-transform: uppercase;
         color: var(--text-muted);
-        margin-bottom: 0.4rem;
+        margin-bottom: 0.45rem;
     }
 
     .metric-value {
         font-family: 'Plus Jakarta Sans', sans-serif;
         font-size: 1.85rem;
-        font-weight: 600;
+        font-weight: 700;
         color: var(--text-primary);
-        line-height: 1.2;
-        margin-bottom: 0.35rem;
+        line-height: 1.15;
+        margin-bottom: 0.4rem;
     }
 
     .metric-delta {
@@ -137,40 +201,69 @@ CHRIST_CSS = """
         font-weight: 500;
     }
 
-    /* Minimal Peer / Pod Card */
+    /* Native st.metric styling */
+    div[data-testid="stMetric"] {
+        background-color: #FFFFFF;
+        border: 1px solid var(--border-subtle);
+        border-radius: 6px;
+        padding: 1rem 1.15rem;
+    }
+
+    div[data-testid="stMetricLabel"] p {
+        font-size: 0.74rem !important;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        color: var(--text-muted) !important;
+        font-weight: 600 !important;
+    }
+
+    div[data-testid="stMetricValue"] {
+        color: var(--text-primary) !important;
+        font-weight: 700 !important;
+    }
+
+    /* Record Cards (for static HTML blocks) */
     .record-card {
         background-color: var(--bg-card);
-        padding: 1.4rem;
-        border-radius: 4px;
+        padding: 1.25rem 1.4rem;
+        border-radius: 6px;
         border: 1px solid var(--border-subtle);
         box-shadow: 0 1px 2px rgba(28, 25, 23, 0.02);
-        margin-bottom: 1rem;
-        transition: border-color 0.15s ease;
+        margin-bottom: 0.75rem;
     }
 
-    .record-card:hover {
-        border-color: var(--border-focus);
-    }
-
-    .record-card h3, .record-card h4 {
+    .card-title {
         color: var(--text-primary);
         font-weight: 600;
+        font-size: 1.04rem;
         margin: 0;
-        font-size: 1.05rem;
-        letter-spacing: -0.2px;
+        line-height: 1.35;
     }
 
-    /* Refined Clean Badges */
+    .card-meta {
+        font-size: 0.84rem;
+        color: var(--text-secondary);
+        line-height: 1.6;
+        margin-top: 0.4rem;
+    }
+
+    .card-foot {
+        font-size: 0.76rem;
+        color: var(--text-muted);
+        margin-top: 0.45rem;
+    }
+
+    /* Clean Pill Badges */
     .badge {
         display: inline-block;
         padding: 0.2rem 0.55rem;
-        border-radius: 2px;
-        font-size: 0.72rem;
+        border-radius: 3px;
+        font-size: 0.71rem;
         font-weight: 600;
         letter-spacing: 0.5px;
         text-transform: uppercase;
         margin-right: 0.35rem;
-        margin-top: 0.25rem;
+        margin-top: 0.2rem;
         vertical-align: middle;
     }
 
@@ -187,15 +280,15 @@ CHRIST_CSS = """
     }
 
     .badge-status-live {
-        background-color: #EEF4F0;
-        color: #2F5738;
-        border: 1px solid #D1E2D6;
+        background-color: #EDF4EF;
+        color: #2D5236;
+        border: 1px solid #CCE0D2;
     }
 
     .badge-status-open {
-        background-color: #EEF2F6;
-        color: #2D4A6B;
-        border: 1px solid #D4DFEC;
+        background-color: #EDF2F7;
+        color: #2B4562;
+        border: 1px solid #D0DCE8;
     }
 
     .badge-status-full {
@@ -204,26 +297,37 @@ CHRIST_CSS = """
         border: 1px solid #E8D3C8;
     }
 
-    /* Section Header */
+    /* Section & Chart Titles */
     .section-title {
-        font-size: 1.25rem;
+        font-size: 1.2rem;
         font-weight: 600;
         color: var(--text-primary);
-        padding-bottom: 0.5rem;
+        padding-bottom: 0.55rem;
         border-bottom: 1px solid var(--border-subtle);
-        margin-top: 1.5rem;
-        margin-bottom: 1.2rem;
+        margin-top: 1.2rem;
+        margin-bottom: 1rem;
         letter-spacing: -0.2px;
     }
 
-    /* Subheader */
     .sub-title {
-        font-size: 0.85rem;
-        font-weight: 600;
+        font-size: 0.78rem;
+        font-weight: 700;
         text-transform: uppercase;
-        letter-spacing: 1px;
+        letter-spacing: 1.1px;
         color: var(--text-secondary);
-        margin-bottom: 0.8rem;
+        margin-bottom: 0.65rem;
+    }
+
+    .callout-note {
+        background-color: #FFFFFF;
+        border: 1px solid var(--border-subtle);
+        border-left: 3px solid var(--accent-bronze);
+        border-radius: 4px;
+        padding: 0.85rem 1.1rem;
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+        line-height: 1.55;
+        margin-bottom: 1.2rem;
     }
 
     /* Buttons */
@@ -231,10 +335,10 @@ CHRIST_CSS = """
         background-color: #FFFFFF;
         color: var(--text-primary);
         border: 1px solid var(--border-subtle);
-        border-radius: 3px;
+        border-radius: 4px;
         font-size: 0.82rem;
         font-weight: 500;
-        padding: 0.45rem 0.9rem;
+        padding: 0.45rem 0.95rem;
         transition: all 0.15s ease;
     }
 
@@ -251,16 +355,48 @@ CHRIST_CSS = """
     }
 
     .stButton > button[kind="primary"]:hover {
-        background-color: #775E3B;
-        border-color: #775E3B;
+        background-color: var(--accent-bronze-dark);
+        border-color: var(--accent-bronze-dark);
         color: #FFFFFF;
     }
 
-    /* Clean Input Fields */
-    div[data-baseweb="input"], div[data-baseweb="select"] {
+    .stButton > button[kind="primary"] p {
+        color: #FFFFFF !important;
+    }
+
+    /* Inputs, Selectboxes, Expanders */
+    div[data-baseweb="input"] > div,
+    div[data-baseweb="select"] > div,
+    div[data-baseweb="base-input"] {
         background-color: #FFFFFF !important;
         border-color: var(--border-subtle) !important;
-        border-radius: 3px !important;
+        border-radius: 4px !important;
+        color: var(--text-primary) !important;
+    }
+
+    div[data-testid="stExpander"] {
+        background-color: #FFFFFF;
+        border: 1px solid var(--border-subtle);
+        border-radius: 6px;
+    }
+
+    div[data-testid="stExpander"] summary {
+        color: var(--text-primary) !important;
+        font-weight: 500;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .portal-header {
+            padding: 1.35rem 1.25rem;
+        }
+        .portal-header h1 {
+            font-size: 1.55rem;
+        }
+        .portal-header .meta-box {
+            text-align: left;
+            width: 100%;
+        }
     }
 </style>
 """
@@ -273,7 +409,7 @@ def render_header():
             <div>
                 <div class="institution-tag">CHRIST (Deemed to be University)</div>
                 <h1>LearnLink Academic Portal</h1>
-                <div class="tagline">Smart Peer-to-Peer Learning & Institutional Academic Analytics</div>
+                <div class="tagline">Smart Peer-to-Peer Learning &amp; Institutional Academic Analytics</div>
             </div>
             <div class="meta-box">
                 <div class="meta-title">Continuous Internal Assessment</div>
